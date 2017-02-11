@@ -23,7 +23,8 @@ Inside the code, this is defined as follows:
         / T is a counter, from 0 to count(INPUT)
         / Start sending batches of chars to the LSTM
         SEQLEN:25;
-        P:0; / increases as loop proceeds
+        / P increases as loop proceeds
+        P:0; 
 	INPUT:TXT[P+til SEQLEN];
         XS::raze (1,VOCAB_SIZE)#0;
         XS[INPUT[T][1]]:1; 
