@@ -10,7 +10,14 @@ The above was a bird's-eye view of what happens, from start to finish. Now to de
 Viewing the LSTM as a machine, here are the nuts and bolts:
 - Input layer. This layer accepts inputs into the LSTM, typically a one-hot encoded character array, a word embedding vector for NLP applications. The dimension of this layer is usually (1Xn), n being the vocabulary size, or length of the embedding vector. 
 Inside the code, this is defined as follows:
-
+        
+        / calculate VOCAB_SIZE
+        / Read text input - shakespearean text
+        k:read0 `:cmplshake.txt;
+        / Remove multiple spaces, only one space.
+        cleanText:{x where(or)':[not " "=x]};
+        TXT:" " sv cleanText over 'k;
+        VOCAB_SIZE:count CHARS: distinct TXT;
         / T is a counter, from 0 to count(INPUT)
         XS::raze (1,VOCAB_SIZE)#0;
         XS[INPUT[T][1]]:1; 
