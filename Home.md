@@ -11,8 +11,9 @@ Viewing the LSTM as a machine, here are the nuts and bolts:
 - Input layer. This layer accepts inputs into the LSTM, typically a one-hot encoded character array, a word embedding vector for NLP applications. The dimension of this layer is usually (1Xn), n being the vocabulary size, or length of the embedding vector. 
 Inside the code, this is defined as follows:
 
+        / T is a counter, from 0 to count(INPUT)
         XS::raze (1,VOCAB_SIZE)#0;
-        XS[INPUT[T][1]]:1;
+        XS[INPUT[T][1]]:1; 
 
 
 
