@@ -5,6 +5,8 @@ Here is a step-by-step breakup of the code implementing a LSTM. The test cae in 
 - For each (one-hot encoded) character, calculate the loss of prediction against a target (the **next** character in the sequence, also one-hot encoded)
 - Back-propagate the error derivative into the neural net, to adjust weights, and continue. 
 
+/// Goes from 0 to T, notion of time, in the LSTM, sequence, unfolding as many MLPs
+
 The above was a bird's-eye view of what happens, from start to finish. Now to delve into the gory internals of what happens inside the model, specifically the LSTM. 
 
 Viewing the LSTM as a machine, here are the nuts and bolts:
