@@ -25,6 +25,7 @@ Inside the code, this is defined as follows:
         SEQLEN:25;
         / P increases as loop proceeds
         P:0; 
+
 	INPUT:TXT[P+til SEQLEN];
         XS::raze (1,VOCAB_SIZE)#0;
         XS[INPUT[T][1]]:1; 
