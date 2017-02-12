@@ -24,8 +24,8 @@ Here is how the values for the input, output and forget gate values are calculat
             / Note the usage of LSTMC[T-1] - cell state from T-1 here.
             TMPCT:tanh[(raze ki*ku)+(raze kf)*LSTMC[T-1]];
             / Store LSTMC and LSTMCT
- 	    LSTMC::(LSTMC, enlist TMPC);
- 	    LSTMCT::(LSTMCT, enlist TMPCT);
+            LSTMC::(LSTMC, enlist TMPC);
+            LSTMCT::(LSTMCT, enlist TMPCT);
             / Calculate LSTMH and store it
             TMPH:ko*TMPCT;
             LSTMH::(LSTMH, enlist TMPH);
