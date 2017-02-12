@@ -1,5 +1,5 @@
 The LSTM layer does the following:
-- At step t, based on the output of the LSTM later at time t, computes output(LSTMH)
+- At step t, based on the output of the LSTM later at time t-1, computes output(LSTMH)
 - Updates cell states(LSTMT), using values computed for input, output and forget gates.
 
 Here is how the values for the input, output and forget gate values are calculated:
@@ -21,7 +21,16 @@ Here is how the values for the input, output and forget gate values are calculat
             ku:tanh[(LWH[3]$H)+(LWX[3]$XT)+LB[3]];
             
             / Update cell state using all gate values computed above
+            / Note the usage of LSTMC[T-1] - cell state from T-1 here.
             TMPCT:tanh[(raze ki*ku)+(raze kf)*LSTMC[T-1]];
+            / Store LSTMC and LSTMCT
+ 	    LSTMC::(LSTMC, enlist TMPC);
+ 	    LSTMCT::(LSTMCT, enlist TMPCT);
+            / Calculate LSTMH and store it
+            TMPH:ko*TMPCT;
+            LSTMH::(LSTMH, enlist TMPH);
+
+
 
 
 
