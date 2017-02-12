@@ -3,6 +3,7 @@ The LSTM layer does the following:
 - Updates cell states(LSTMT), using values computed for input, output and forget gates.
 
 Here is how the values for the input, output and forget gate values are calculated:
+
         LSTMFW[]
             / This computation for step T depends on LSTMH[T-1]
             T:LSTMT;  H:"f"$LSTMH[T-1];
