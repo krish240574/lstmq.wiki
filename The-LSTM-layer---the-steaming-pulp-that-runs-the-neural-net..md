@@ -10,5 +10,4 @@ Here is how the values for the input, output and forget gate values are calculat
             / Calculate input gate value 
             / LWH is initialized as follows: LWH:((HSZ,HSZ)#SAMPLER[MASTER;1000];
             / HSZ - hidden layer size. SAMPLER[] samples from a Gaussian distribution of mean 0 stdev 1.0
-
 	    ki:sigmoid[((LWH[0]$H)+(LWX[0]$XT)+LB[0])];
