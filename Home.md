@@ -8,7 +8,7 @@ Here is a step-by-step breakup of the code implementing a LSTM. The test cae in 
 The above was a bird's-eye view of what happens, from start to finish. Now to delve into the gory internals of what happens inside the model, specifically the LSTM. 
 
 Viewing the LSTM as a machine, here are the nuts and bolts:
-- Input layer. This layer accepts inputs into the LSTM, typically a one-hot encoded character array, a word embedding vector for NLP applications. The dimension of this layer is usually (1Xn), n being the vocabulary size, or length of the embedding vector. 
+- Input layer. This layer accepts inputs into the LSTM, typically a one-hot encoded character array, or a word embedding vector for NLP applications. The dimension of this layer is usually (1Xn), n being the vocabulary size, or length of the embedding vector. 
 Inside the code, this is defined as follows:
 
         / Read text input - shakespearean text
