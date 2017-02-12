@@ -7,7 +7,21 @@ Here is how the values for the input, output and forget gate values are calculat
         LSTMFW[]
             / This computation for step T depends on LSTMH[T-1]
             T:LSTMT;  H:"f"$LSTMH[T-1];
-            / Calculate input gate value 
             / LWH is initialized as follows: LWH:((HSZ,HSZ)#SAMPLER[MASTER;1000];
             / HSZ - hidden layer size. SAMPLER[] samples from a Gaussian distribution of mean 0 stdev 1.0
+            / LWX is initialized as follows: LWX:((HSZ,ESZ)#SAMPLER[MASTER;1000];
+            / ESZ - size of input/embedding layer = VOCAB_SIZE
+            / Calculate input gate value 
             ki:sigmoid[((LWH[0]$H)+(LWX[0]$XT)+LB[0])];
+            / Calculate forget gate value 
+            kf:sigmoid[((LWH[1]$H)+(LWX[1]$XT)+LB[1])];
+            / Calculate output gate value 
+            ko:sigmoid[((LWH[2]$H)+(LWX[2]$XT)+LB[2])];
+            / Calculate value for cell state update 
+            ku:tanh[(LWH[3]$H)+(LWX[3]$XT)+LB[3]];
+            
+            / Update cell state using all gate values computed above
+            TMPCT:tanh[(raze ki*ku)+(raze kf)*LSTMC[T-1]];
+
+
+
