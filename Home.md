@@ -5,31 +5,30 @@ Here is a step-by-step breakup of the code implementing a LSTM. The test cae in 
 - For each (one-hot encoded) character, calculate the loss of prediction against a target (the **next** character in the sequence, also one-hot encoded)
 - Back-propagate the error derivative into the neural net, to adjust weights, and continue. 
 
-/// Goes from 0 to T, notion of time, in the LSTM, sequence, unfolding as many MLPs
-
 The above was a bird's-eye view of what happens, from start to finish. Now to delve into the gory internals of what happens inside the model, specifically the LSTM. 
 
 Viewing the LSTM as a machine, here are the nuts and bolts:
 - Input layer. This layer accepts inputs into the LSTM, typically a one-hot encoded character array, a word embedding vector for NLP applications. The dimension of this layer is usually (1Xn), n being the vocabulary size, or length of the embedding vector. 
 Inside the code, this is defined as follows:
-        TXT:
-       
-        / calculate VOCAB_SIZE
         / Read text input - shakespearean text
         k:read0 `:cmplshake.txt;
         / Remove multiple spaces, only one space.
         cleanText:{x where(or)':[not " "=x]};
         TXT:" " sv cleanText over 'k;
-        VOCAB_SIZE:count CHARS: distinct TXT;
-        INPUT:INPUT,'(CHARS?INPUT);
-        / T is a counter, from 0 to count(INPUT)
-        / Start sending batches of chars to the LSTM
-        SEQLEN:25;
-        / P increases as loop proceeds
         P:0;
-        INPUT:TXT[P+til SEQLEN];
-        XS::raze (1,VOCAB_SIZE)#0;
-        XS[INPUT[T][1]]:1; 
+        SEQLEN:25;
+        / calculate VOCAB_SIZE
+        VOCAB_SIZE:count CHARS: distinct TXT;
+        / the following code will run in a while loop, from 0 to size(INPUT)
+                / P increases as loop proceeds
+                / Send batches of SEQLEN characters each time
+                INPUT:TXT[P+til SEQLEN];
+                / Send in INPUT, appended with position of each (unique) character in CHARS
+                INPUT:INPUT,'(CHARS?INPUT);
+                / T is a counter, from 0 to count(INPUT)
+                / One-hot encoded input here. 
+                XS::raze (1,VOCAB_SIZE)#0;
+                XS[INPUT[T][1]]:1; 
 
 
 
