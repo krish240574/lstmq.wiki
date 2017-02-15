@@ -55,6 +55,14 @@ Together, they yield a cell update such as:
 
         TMPCT:tanh[(raze ki*ku)+(raze kf)*LSTMC[T-1]]
 
+Finally, to output values, LSTMH - these are calculated as follows:
+
+       TMPH:ko*TMPCT
+
+The above value of output is a (1,HSZ) vector. 
+
+
+
 
 
      
