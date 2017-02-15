@@ -61,6 +61,8 @@ Finally, to output values, LSTMH - these are calculated as follows:
 
 The above value of output is a (1,HSZ) vector. 
 
+Now to explain why the input, output and forget gates are needed at all. 
+
 
 
 
