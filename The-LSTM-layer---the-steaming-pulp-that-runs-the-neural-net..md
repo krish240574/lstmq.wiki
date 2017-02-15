@@ -34,21 +34,28 @@ An explanation of what the various gates do, is in order. The LSTM has an input,
 - Input
 The input computation takes LWH[0], H, LWX[0], XT and LB[0]. Input gate value is computed as: 
 
-        sigmoid[((LWH[0]$H)+(LWX[0]$XT)+LB[0])] 
+        ki:sigmoid[((LWH[0]$H)+(LWX[0]$XT)+LB[0])] 
 
 The sigmoid function keeps the value of the input gate between 0 and 1. This input gate value, combined with the following:
 
 - Forget 
 
-        sigmoid[((LWH[1]$H)+(LWX[1]$XT)+LB[1])]
+        The forget gate decides whether to "remember" or "forget" values in the cell state, a value of 1 means remember, a value of 0 means to forget. 
+        kf:sigmoid[((LWH[1]$H)+(LWX[1]$XT)+LB[1])]
 
 - Output
 
-        sigmoid[((LWH[2]$H)+(LWX[2]$XT)+LB[2])]
+        ko:sigmoid[((LWH[2]$H)+(LWX[2]$XT)+LB[2])]
 
 - A cell update value, a tanh non-linearity 
 
-        tanh[(LWH[3]$H)+(LWX[3]$XT)+LB[3]] 
+        ku:tanh[(LWH[3]$H)+(LWX[3]$XT)+LB[3]] 
+
+Together, they yield a cell update such as:
+
+        TMPCT:tanh[(raze ki*ku)+(raze kf)*LSTMC[T-1]]
+
+
 
      
         
