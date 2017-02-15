@@ -36,7 +36,7 @@ The input computation takes LWH[0], H, LWX[0], XT and LB[0]. Input gate value is
 
         ki:sigmoid[((LWH[0]$H)+(LWX[0]$XT)+LB[0])] 
 
-The sigmoid function keeps the value of the input gate between 0 and 1. This input gate value, combined with the following:
+The sigmoid function keeps the value of the input gate between 0 and 1. This input gate value is combined with the following:
 
 - Forget 
 
