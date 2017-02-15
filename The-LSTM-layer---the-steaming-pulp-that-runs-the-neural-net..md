@@ -30,6 +30,28 @@ Here is how the values for the input, output and forget gate values are calculat
             TMPH:ko*TMPCT;
             LSTMH::(LSTMH, enlist TMPH);
 
+An explanation of what the various gates do, is in order. The LSTM has an input, output and forget gate. Here is what each one of them does:
+- Input
+The input computation takes LWH[0], H, LWX[0], XT and LB[0]. Input gate value is computed as: 
+
+        sigmoid[((LWH[0]$H)+(LWX[0]$XT)+LB[0])] 
+
+The sigmoid function keeps the value of the input gate between 0 and 1. This input gate value, combined with the following:
+
+- Forget 
+
+        sigmoid[((LWH[1]$H)+(LWX[1]$XT)+LB[1])]
+
+- Output
+
+        sigmoid[((LWH[2]$H)+(LWX[2]$XT)+LB[2])]
+
+- A cell update value, a tanh non-linearity 
+
+        tanh[(LWH[3]$H)+(LWX[3]$XT)+LB[3]] 
+
+     
+        
 
 
 
