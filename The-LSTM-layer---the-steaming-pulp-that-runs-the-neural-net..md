@@ -62,14 +62,16 @@ Finally, to output values, LSTMH - these are calculated as follows:
 The above value of output is a (1,HSZ) vector. 
 
 Now to explain why the input, output and forget gates are needed at all. 
-## LSTM unfolded in time 
+## LSTM unfolded in time - need to elaborate on BPTT. 
 
 Notice that, very closely bound to the idea of a LSTM is that of a sequence. A sequence, loosely put, is something that occurs based on time, at regular or irregular intervals. For the LSTM, the concept of time is of great essence. What happens inside the LSTM is that the output at time t is passed as input to the LSTM as input at time t+1, the output at t+1 as input to t+2 and so on...effectively, if one unrolls the LSTM in time, one could look at it as a set of , each processing input at one point in time. The first MLP takes input at time t=1, the next at t=2, and so on.
 
 Being able to associate an input to an output, and remember the association across time is one of the strengths of a RNN/LSTM, that distinguishes it from other neural networks, that don't incorporate time into their processing. However, in a regular RNN, the association gets blurry as time passes, owing the "forgetfulness" of the neurons, induced by vanishing or exploding gradients. To mitigate this problem, the input, output and forget gates open and close, either storing or nulling values inside each neuron, deciding whether to remember or forget values. 
 
 ## The need for a forget gate explained 
-In a RNN, consider a continual input stream. After a considerable number of epochs, cell states grow uncontrollably, exploding out of bounds. This causes the squashing function, namely the sigmoid at the output to saturate, which would, in turn, cause the derivatives of errors to vanish. (Error derivatives are invaluable for back-propagation, a mechanism for course correction inside a neural network). 
+In a RNN, consider a continual input stream. After a considerable number of epochs, cell states grow uncontrollably, exploding out of bounds. This causes the squashing function, namely the sigmoid at the output to saturate, which would, in turn, cause the derivatives of errors to vanish. (Error derivatives are invaluable for back-propagation, a mechanism for course correction inside a neural network). This would cause the cell output(LSTMH) to equal the output gate activation(ko), effectively degenerating the neuron's ability to function as a memory. 
+
+An elegant solution is to use a forget gate, one that facilitates gradual decay of cell states, effectively clearing away states that are outdated and therefore useless. 
 
 
 /////////////// DIAGRAM //////////////////////////
