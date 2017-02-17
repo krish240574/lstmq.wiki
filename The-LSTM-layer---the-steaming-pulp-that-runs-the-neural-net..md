@@ -71,7 +71,7 @@ Being able to associate an input to an output, and remember the association acro
 ## The need for a forget gate explained 
 In a RNN, consider a continual input stream. After a considerable number of epochs, cell states grow uncontrollably, exploding out of bounds. This causes the squashing function, namely the sigmoid at the output to saturate, which would, in turn, cause the derivatives of errors to vanish. (Error derivatives are invaluable for back-propagation, a mechanism for course correction inside a neural network). This would cause the cell output(LSTMH) to equal the output gate activation(ko), effectively degenerating the neuron's ability to function as a memory. 
 
-An elegant solution is to use a forget gate, one that facilitates gradual decay of cell states, effectively clearing away states that are outdated and therefore useless. 
+An elegant solution is to use a forget gate, one that facilitates gradual decay of cell states, effectively clearing away states that are outdated and therefore useless. Hence the calculation of kf and its inclusion into the calculation of both cell state and output. 
 
 
 /////////////// DIAGRAM //////////////////////////
