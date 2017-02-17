@@ -68,6 +68,9 @@ Notice that, very closely bound to the idea of a LSTM is that of a sequence. A s
 
 Being able to associate an input to an output, and remember the association across time is one of the strengths of a RNN/LSTM, that distinguishes it from other neural networks, that don't incorporate time into their processing. However, in a regular RNN, the association gets blurry as time passes, owing the "forgetfulness" of the neurons, induced by vanishing or exploding gradients. To mitigate this problem, the input, output and forget gates open and close, either storing or nulling values inside each neuron, deciding whether to remember or forget values. 
 
+## The need for a forget gate explained 
+In a RNN, consider a continual input stream. After a considerable number of epochs, cell states grow uncontrollably, exploding out of bounds. This causes the squashing function, namely the sigmoid at the output to saturate, which would, in turn, cause the derivatives of errors to vanish. (Error derivatives are invaluable for back-propagation, a mechanism for course correction inside a neural network). 
+
 
 /////////////// DIAGRAM //////////////////////////
 
