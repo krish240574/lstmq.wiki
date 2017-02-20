@@ -1,5 +1,4 @@
-![](https://github.com/krish240574/lstmq/blob/master/LSTM-main.png)
-
+![](https://github.com/krish240574/lstmq/blob/master/images/LSTM-main.png)
 #Plain old LSTM code, explained. (polstm.q)
 
 LSTM - Long, short-term memory. A flavour of recurrent neural networks, modified in order to beat the vanishing gradient problem. Simply put, as the derivative of error/loss gets passed back through the neural network(back-propagation), multiplication occurs at each step. And with each multiplication, the gradient/derivative shrinks, rendering it useless beyond a point. 
