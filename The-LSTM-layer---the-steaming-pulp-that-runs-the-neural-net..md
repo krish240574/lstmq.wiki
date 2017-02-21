@@ -74,8 +74,8 @@ In a RNN, consider a continual input stream. After a considerable number of epoc
 
 An elegant solution is to use a forget gate, one that facilitates gradual decay of cell states, effectively clearing away states that are outdated and therefore useless. Hence the calculation of kf and its inclusion into the calculation of both cell state and output. 
 
+All of the above computation is part of the forward propagation step, where inputs are accepted into the LSTM and churned in with past outputs and weights, to compute outputs, which act as input for the next time tick. 
 
-/////////////// DIAGRAM //////////////////////////
 
 
 
