@@ -1,0 +1,2 @@
+Backprop - Simply put, is a course adjustment, a re-alignment of future computations, based on the error incurred in the current computation. In the LSTM world, it is a propagation of the error derivative back into the neural net. The derivative signifies the rate of change of the output with respect to weight, bias, gate values and all others involved in forward propagation.
+Based on this derivative value, weights and biases are adjusted inside the neural net, adjusting course for the next computation. 
